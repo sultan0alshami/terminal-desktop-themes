@@ -7,6 +7,7 @@ Only the Python standard library is needed.
 """
 import json
 import pathlib
+import re
 import sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -15,6 +16,10 @@ BRIGHT = ["bright" + name.capitalize() for name in ANSI]
 SUBAGENT = ["red", "blue", "green", "yellow", "purple", "orange", "pink", "cyan"]
 RAINBOW = ["red", "orange", "yellow", "green", "blue", "indigo", "violet"]
 TEXT_BAR, FAINT_BAR = 4.5, 3.0
+# A theme.json comes from a contributor, and its values end up in file names and config files, so they are held to these shapes.
+SLUG = re.compile(r"[a-z0-9]+(-[a-z0-9]+)*")
+LABEL = re.compile(r"[A-Za-z0-9 .,()'-]{1,64}")
+HEX = re.compile(r"#[0-9a-fA-F]{6}")
 
 
 def rgb(colour):
@@ -36,16 +41,31 @@ def contrast(a, b):
     return (hi + 0.05) / (lo + 0.05)
 
 
-def check(theme):
-    """Every colour must be six-digit hex and readable. Returns a list of problems."""
+def check(theme, folder_name=None):
+    """Names must be safe to use in file names, and every colour must be six-digit hex and readable. Returns a list of problems."""
     problems = []
+    slug = theme.get("slug")
+    if not (isinstance(slug, str) and SLUG.fullmatch(slug)):
+        return [f"slug must be lower-case letters, digits and dashes, got {slug!r}"]
+    if folder_name is not None and slug != folder_name:
+        return [f"slug {slug!r} must match its folder name {folder_name!r}"]
+    for key, variant in theme["variants"].items():
+        if not SLUG.fullmatch(key):
+            problems.append(f"variant key must be lower-case letters, digits and dashes, got {key!r}")
+        label = variant.get("label")
+        if not (isinstance(label, str) and LABEL.fullmatch(label)):
+            problems.append(f"{key}: label must be 1 to 64 plain letters, digits, spaces and . , ( ) ' -, got {label!r}")
+        if variant.get("mode") not in ("dark", "light"):
+            problems.append(f"{key}: mode must be dark or light")
+    if problems:
+        return problems
     for key, variant in theme["variants"].items():
         bg = variant["background"]
         flat = {**variant["ansi"], **variant["surfaces"]}
         for name in ("background", "foreground", "cursor", "selection", "accent"):
             flat[name] = variant[name]
         for name, colour in flat.items():
-            if not (isinstance(colour, str) and len(colour) == 7 and colour[0] == "#"):
+            if not (isinstance(colour, str) and HEX.fullmatch(colour)):
                 problems.append(f"{key}: {name} must be six-digit hex, got {colour!r}")
         if problems:
             continue
@@ -181,13 +201,15 @@ def iterm2(variant):
 
 
 def write(path, text):
+    if not path.resolve().is_relative_to((ROOT / "themes").resolve()):
+        raise ValueError(f"refusing to write outside themes/: {path}")
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(text, encoding="utf-8", newline="\n")
 
 
 def build(folder):
     theme = json.loads((folder / "theme.json").read_text(encoding="utf-8"))
-    problems = check(theme)
+    problems = check(theme, folder.name)
     if problems:
         print(f"{theme['slug']}: NOT built")
         for line in problems:
