@@ -2,8 +2,8 @@
 
     python tools/install.py claude-code sadu            copy the Claude Code themes, then pick one with /theme
     python tools/install.py windows-terminal sadu        add the colour schemes to Windows Terminal (pick one in Settings)
-    python tools/install.py windows-terminal sadu tent --apply [--background]
-                                                         also make it the default look, with the woven strip if asked
+    python tools/install.py windows-terminal sadu tent --apply [--background | --background=majlis]
+                                                         also make it the default look, with a background picture if asked
     python tools/install.py windows-terminal --undo      put back the settings saved before the last --apply
 
 Nothing is changed without a copy being saved first, and --undo puts that copy back.
@@ -11,10 +11,12 @@ Nothing is changed without a copy being saved first, and --undo puts that copy b
 import json
 import os
 import pathlib
+import re
 import shutil
 import sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
+NAME = re.compile(r"[a-z0-9]+(-[a-z0-9]+)*")
 HOME = pathlib.Path.home()
 
 
@@ -74,12 +76,20 @@ def windows_terminal(slug, variant, apply, background):
     ours = json.loads((folder / "windows-terminal" / f"{slug}.json").read_text(encoding="utf-8"))["schemes"]
     names = {scheme["name"] for scheme in ours}
     data["schemes"] = [scheme for scheme in data.get("schemes", []) if scheme.get("name") not in names] + ours
-    picture = folder / "windows-terminal" / f"{slug}-{variant}-background.png"
-    if background and picture.is_file():
+    picture = None
+    if background:
+        # --background is the theme's plain picture; --background=name picks another one, moving (.gif) before still (.png).
+        if not NAME.fullmatch(background):
+            sys.exit("a background name is lower-case letters, digits and dashes")
+        found = [p for p in (folder / "windows-terminal" / f"{slug}-{variant}-{background}{ext}" for ext in (".gif", ".png")) if p.is_file()]
+        if not found:
+            sys.exit(f"no background called {background!r} for {slug} {variant}")
+        picture = found[0]
+    if picture:
         kept = fragments / picture.name
         shutil.copyfile(picture, kept)
         defaults.update({"backgroundImage": str(kept), "backgroundImageStretchMode": "uniformToFill",
-                         "backgroundImageAlignment": "right", "backgroundImageOpacity": 1.0})
+                         "backgroundImageAlignment": "bottomRight", "backgroundImageOpacity": 1.0})
     else:
         for key in ("backgroundImage", "backgroundImageStretchMode", "backgroundImageAlignment", "backgroundImageOpacity"):
             defaults.pop(key, None)
@@ -99,7 +109,9 @@ def undo():
 
 def main():
     args = [a for a in sys.argv[1:] if not a.startswith("--")]
-    flags = {a for a in sys.argv[1:] if a.startswith("--")}
+    flags = {a.split("=")[0] for a in sys.argv[1:] if a.startswith("--")}
+    named = [a.split("=", 1)[1] for a in sys.argv[1:] if a.startswith("--background=")]
+    background = named[0] if named else ("background" if "--background" in flags else "")
     if not args:
         sys.exit(__doc__)
     if args[0] == "claude-code" and len(args) == 2:
@@ -107,7 +119,7 @@ def main():
     elif args[0] == "windows-terminal" and "--undo" in flags:
         undo()
     elif args[0] == "windows-terminal" and len(args) >= 2:
-        windows_terminal(args[1], args[2] if len(args) > 2 else "", "--apply" in flags, "--background" in flags)
+        windows_terminal(args[1], args[2] if len(args) > 2 else "", "--apply" in flags, background)
     else:
         sys.exit(__doc__)
 

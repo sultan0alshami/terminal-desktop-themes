@@ -73,7 +73,7 @@ STRIP = [
 ]
 
 
-# Slimmer still, for the right edge of a terminal window.
+# Slimmer still, for narrow places.
 TERMINAL_STRIP = [
     stripe("black", 2), stripe("saffron", 1), stripe("madder", 2), stripe("wool", 1),
     motif(AIN, "madder", "wool", "black"),
@@ -135,17 +135,23 @@ def wallpaper(name, ground, bands, size=(3840, 2160), scale=3):
     print("wrote", path.relative_to(THEME), image.size)
 
 
-def terminal_background(key, size=(2560, 1600), scale=2, strength=0.6, save=True):
-    """The terminal's own background colour with one woven strip hanging down the right edge, dimmed so text stays readable."""
+def terminal_background(key, size=(2560, 1600), scale=2, strength=0.75, save=True):
+    """The terminal's own background colour with the whole rug hanging down the right side and fading into it,
+    so the left, where most text sits, stays plain."""
     variant = SPEC["variants"][key]
     background = rgb(variant["background"])
-    strip_width = rows_of(TERMINAL_STRIP) * FLOAT_H * scale
-    cloth = Image.new("RGB", (size[1], strip_width))
-    draw_cloth(cloth, TERMINAL_STRIP, 0, scale)
+    rug_width = rows_of(RUG) * FLOAT_H * scale
+    cloth = Image.new("RGB", (size[1], rug_width))
+    draw_cloth(cloth, RUG, 0, scale)
     cloth = cloth.rotate(90, expand=True)
-    cloth = Image.blend(Image.new("RGB", cloth.size, background), cloth, strength)
+    plain = Image.new("RGB", cloth.size, background)
+    cloth = Image.blend(plain, cloth, strength)
+    mask = Image.new("L", cloth.size)
+    pen = ImageDraw.Draw(mask)
+    for x in range(rug_width):
+        pen.line([(x, 0), (x, size[1])], fill=round(255 * (x / (rug_width - 1)) ** 1.6))
     image = Image.new("RGB", size, background)
-    image.paste(cloth, (size[0] - strip_width, 0))
+    image.paste(Image.composite(cloth, plain, mask), (size[0] - rug_width, 0))
     if save:
         path = THEME / "windows-terminal" / f"sadu-{key}-background.png"
         image.save(path, optimize=True)
@@ -170,7 +176,7 @@ def preview():
     for index, key in enumerate(SPEC["variants"]):
         variant = SPEC["variants"][key]
         a = variant["ansi"]
-        window = terminal_background(key, size=pane, scale=2, strength=0.85, save=False)
+        window = terminal_background(key, size=pane, scale=1, save=False)
         draw = ImageDraw.Draw(window)
         regular, bold = font(24), font(24, bold=True)
         lines = [

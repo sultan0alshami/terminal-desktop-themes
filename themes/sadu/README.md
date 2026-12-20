@@ -56,7 +56,7 @@ Then `/theme`. By hand: copy `claude-code/*.json` to `~/.claude/themes/`.
 python tools/install.py windows-terminal sadu
 ```
 
-This adds both colour schemes. Restart Windows Terminal and choose one under Settings > Defaults > Appearance. To make it the default look with the woven strip down the right edge:
+This adds both colour schemes. Restart Windows Terminal and choose one under Settings > Defaults > Appearance. To make it the default look with the rug hanging on the right side of the window:
 
 ```
 python tools/install.py windows-terminal sadu tent --apply --background
@@ -64,6 +64,16 @@ python tools/install.py windows-terminal --undo
 ```
 
 The first line saves a copy of your settings before it changes them, and the second puts that copy back.
+
+**The Majlis.** Sadu Tent also has a second background: a Najdi sitting room at night. The hearth (wijar) burns on the right with its coffee pots (dallah), an incense burner smokes on the rug, and a man in thawb and shimagh works on his laptop. The fire, the embers and the smoke move, and the left side stays dark for your text.
+
+![The Majlis background](previews/sadu-majlis.png)
+
+```
+python tools/install.py windows-terminal sadu tent --apply --background=majlis
+```
+
+For a picture that does not move, use `--background=majlis-still`.
 
 **Ghostty.** Copy `ghostty/sadu-tent` and `ghostty/sadu-day` to `~/.config/ghostty/themes/`, then set `theme = dark:sadu-tent,light:sadu-day`.
 
@@ -80,6 +90,7 @@ The first line saves a copy of your settings before it changes them, and the sec
 ## Change it
 
 - Colours live in `theme.json`. After a change run `python tools/build.py sadu`.
+- The Majlis is drawn by `art/majlis.py` (needs Pillow). Every object is a small grid of characters near the top of that file.
 - The cloth is drawn by `art/weave.py` (needs Pillow). The rug is a list of stripes and motif bands near the top of that file. After a change run `python themes/sadu/art/weave.py`.
 
 ## Sources and credits

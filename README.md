@@ -6,7 +6,9 @@ Themes for your terminal, for Claude Code, for the Claude desktop app and for yo
 
 The first theme. Al Sadu is the Bedouin weaving of the Gulf: goat-hair black, undyed wool, madder red, saffron and indigo, woven in bands of eyes, horse teeth and facing triangles. It comes in two looks. **Sadu Tent** is the goat-hair tent at night, and **Sadu Day** is wool in daylight.
 
-![Sadu Tent and Sadu Day in a terminal, each with a woven strip down the right edge](themes/sadu/previews/sadu-terminal.png)
+![Sadu Tent and Sadu Day in a terminal, each with the rug hanging on the right](themes/sadu/previews/sadu-terminal.png)
+
+![The Majlis background: a Najdi sitting room at night with a hearth fire, coffee pots and a man in thawb and shimagh on his laptop](themes/sadu/previews/sadu-majlis.png)
 
 ![The Sadu Tent wallpaper: a rug woven across dark goat-hair cloth](themes/sadu/wallpapers/sadu-tent-4k.png)
 
