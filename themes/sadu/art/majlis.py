@@ -16,9 +16,17 @@ import weave as w
 THEME = pathlib.Path(__file__).resolve().parent.parent
 W, H, U = 1920, 1200, 6          # U = one scene pixel; the scene is 320 x 200 of them
 FRAMES, FRAME_MS = 16, 100       # one loop of the fire
-HEARTH = 232
-MAN_X, MAN_Y = 146, 110      # where the seated man is drawn
+HEARTH = 172
+MAN_X, MAN_Y = 256, 110      # the seated man, on the right of the hearth, facing the fire
 NIGHT = w.rgb(w.SPEC["variants"]["tent"]["background"])
+BONE = w.rgb(w.SPEC["variants"]["day"]["background"])
+# The room's own colours: base, wall, carving, moulding, niche, shelf, fire pit, hearth plaster, plaster edge, hearth step
+ROOM = {
+    "night": {"base": (38, 30, 23), "wall": (58, 46, 35), "carve": (31, 24, 19), "line": (96, 78, 58), "niche": (26, 20, 15),
+              "shelf": (44, 34, 26), "pit": (26, 20, 15), "plaster": (185, 162, 124), "edge": (160, 138, 104), "step": (120, 98, 70)},
+    "day": {"base": (214, 198, 172), "wall": (232, 219, 196), "carve": (168, 146, 116), "line": (190, 170, 140), "niche": (150, 126, 98),
+            "shelf": (110, 88, 66), "pit": (70, 54, 42), "plaster": (244, 236, 218), "edge": (214, 198, 170), "step": (196, 178, 150)},
+}
 C = {"y": (217, 164, 65), "h": (242, 207, 122), "s": (143, 100, 32), "c": (185, 162, 124), "d": (120, 98, 70),
      "e": (224, 90, 72), "r": (196, 58, 44), "o": (227, 148, 64), "f": (255, 226, 160), "k": (31, 24, 19), "p": (160, 138, 104),
      "W": (238, 232, 220), "w": (198, 190, 174), "R": (178, 44, 32), "K": (24, 20, 18), "S": (201, 150, 110), "B": (48, 34, 26),
@@ -79,19 +87,20 @@ def sprite(draw, grid, x, y, scale=1, shifts=None):
                 box(draw, x + (c + dx) * scale, y + r * scale, scale, scale, C[ch])
 
 
-def room():
+def room(mode="night"):
     """Everything that never moves."""
-    scene = Image.new("RGB", (W, H), (38, 30, 23))
+    P = ROOM[mode]
+    scene = Image.new("RGB", (W, H), P["base"])
     draw = ImageDraw.Draw(scene)
-    box(draw, 0, 0, 320, 150, (58, 46, 35))                       # plaster wall
+    box(draw, 0, 0, 320, 150, P["wall"])                       # plaster wall
     for x in range(4, 320, 12):                                   # carved band of triangles
         for step in range(5):
-            box(draw, x + step, 14 + step, 10 - 2 * step, 1, (31, 24, 19))
-    box(draw, 0, 10, 320, 1, (96, 78, 58))
-    box(draw, 0, 22, 320, 1, (96, 78, 58))
+            box(draw, x + step, 14 + step, 10 - 2 * step, 1, P["carve"])
+    box(draw, 0, 10, 320, 1, P["line"])
+    box(draw, 0, 22, 320, 1, P["line"])
     for x in range(20, 320, 44):                                  # triangle niches
         for step in range(7):
-            box(draw, x + step, 40 + step * 2, 14 - 2 * step, 2, (26, 20, 15))
+            box(draw, x + step, 40 + step * 2, 14 - 2 * step, 2, P["niche"])
     top = 112                                                     # Sadu cushions along the wall
     band = Image.new("RGB", (W, (150 - top) * U))
     w.draw_cloth(band, w.STRIP + w.STRIP, 0, 2)
@@ -105,20 +114,20 @@ def room():
         box(draw, x, top + 8, 12, 2, (230, 217, 191))
         box(draw, x, top + 14, 12, 1, (207, 122, 27))
     hx = HEARTH                                                   # the hearth, with shelves for the pots
-    box(draw, hx, 58, 70, 92, C["c"])
-    box(draw, hx, 58, 70, 3, C["p"])
+    box(draw, hx, 58, 70, 92, P["plaster"])
+    box(draw, hx, 58, 70, 3, P["edge"])
     for step in range(6):
-        box(draw, hx + 4 + step * 11, 52, 7, 6, C["c"])
+        box(draw, hx + 4 + step * 11, 52, 7, 6, P["plaster"])
     for ny in (68, 94):
         for col in range(3):
-            box(draw, hx + 6 + col * 21, ny, 17, 22, (44, 34, 26))
+            box(draw, hx + 6 + col * 21, ny, 17, 22, P["shelf"])
             sprite(draw, DALLAH, hx + 8 + col * 21, ny + 4)
-    box(draw, hx + 8, 124, 54, 26, (26, 20, 15))
-    box(draw, hx - 14, 150, 98, 8, C["d"])
-    box(draw, hx - 10, 146, 90, 4, C["p"])
+    box(draw, hx + 8, 124, 54, 26, P["pit"])
+    box(draw, hx - 14, 150, 98, 8, P["step"])
+    box(draw, hx - 10, 146, 90, 4, P["edge"])
     sprite(draw, DALLAH, hx - 9, 128)                             # a pot kept warm by the fire
     sprite(draw, MABKHARA, 196 - 110, 160)                        # incense burner on the rug
-    sprite(draw, MAN, MAN_X, MAN_Y, 2)
+    sprite(draw, [row[::-1] for row in MAN], MAN_X, MAN_Y, 2)
     return scene
 
 
@@ -129,7 +138,7 @@ def light():
     fx, fy = (HEARTH + 35) * U, 140 * U
     pen.ellipse([fx - 560, fy - 470, fx + 560, fy + 430], fill=(120, 62, 22))
     pen.ellipse([fx - 230, fy - 210, fx + 230, fy + 190], fill=(200, 110, 40))
-    lx, ly = (MAN_X + 44) * U, (MAN_Y + 30) * U                       # a little cold light from the laptop
+    lx, ly = (MAN_X + 12) * U, (MAN_Y + 30) * U                       # a little cold light from the laptop
     pen.ellipse([lx - 70, ly - 80, lx + 50, ly + 60], fill=(60, 80, 96))
     glow = glow.filter(ImageFilter.GaussianBlur(170))
     fade = Image.new("L", (W, H))                                 # darker on the left, where the text sits
@@ -166,18 +175,26 @@ def moving(scene, t):
 MOVING_BOXES = [((HEARTH + 6) * U, 84 * U, (HEARTH + 64) * U, 151 * U), (80 * U, 124 * U, 100 * U, 162 * U)]
 
 
+def render_day(static, t, left=0.22, right=0.85):
+    """Daylight: no glow, the room simply fades into the page colour on the left, where the text sits."""
+    scene = moving(static.copy(), t)
+    fade = Image.new("L", (W, H))
+    pen = ImageDraw.Draw(fade)
+    for x in range(W):
+        pen.line([(x, 0), (x, H)], fill=round(255 * (left + (right - left) * (x / W) ** 1.5)))
+    return Image.composite(scene, Image.new("RGB", scene.size, BONE), fade)
+
+
 def render(static, lit, add, fade, t):
     scene = moving(static.copy(), t)
     scene = ImageChops.add(ImageChops.multiply(scene, lit), add)
     return Image.composite(scene, Image.new("RGB", scene.size, NIGHT), fade)
 
 
-if __name__ == "__main__":
-    static = room()
-    lit, add, fade = light()
+def save(frames, key, preview):
+    """Writes the still, the moving picture and the preview for one variant."""
     folder = THEME / "windows-terminal"
-    frames = [render(static, lit, add, fade, i / FRAMES) for i in range(FRAMES)]
-    frames[0].save(folder / "sadu-tent-majlis-still.png", optimize=True)
+    frames[0].save(folder / f"sadu-{key}-majlis-still.png", optimize=True)
     # One palette for the whole loop. Only the fire and the smoke are redrawn in each picture, so the file stays small.
     first = frames[0].quantize(255, dither=Image.Dither.FLOYDSTEINBERG)
     pictures = [first]
@@ -186,7 +203,16 @@ if __name__ == "__main__":
         for area in MOVING_BOXES:
             picture.paste(frame.crop(area).quantize(palette=first, dither=Image.Dither.NONE), area[:2])
         pictures.append(picture)
-    pictures[0].save(folder / "sadu-tent-majlis.gif", save_all=True, append_images=pictures[1:], duration=FRAME_MS, loop=0, optimize=False)
-    frames[0].resize((1280, 800), Image.LANCZOS).save(THEME / "previews" / "sadu-majlis.png", optimize=True)
-    size = (folder / "sadu-tent-majlis.gif").stat().st_size
-    print(f"wrote sadu-tent-majlis.gif ({FRAMES} pictures, {size / 1e6:.1f} MB), the still and the preview")
+    path = folder / f"sadu-{key}-majlis.gif"
+    pictures[0].save(path, save_all=True, append_images=pictures[1:], duration=FRAME_MS, loop=0, optimize=False)
+    frames[0].resize((1280, 800), Image.LANCZOS).save(THEME / "previews" / preview, optimize=True)
+    print(f"wrote {path.name} ({FRAMES} pictures, {path.stat().st_size / 1e6:.1f} MB), its still and {preview}")
+
+
+if __name__ == "__main__":
+    night = room("night")
+    lit, add, fade = light()
+    save([render(night, lit, add, fade, i / FRAMES) for i in range(FRAMES)], "tent", "sadu-majlis.png")
+    # By day only the hearth corner shows; the rest is the plain page.
+    day = room("day")
+    save([render_day(day, i / FRAMES, 0.0, 1.0) for i in range(FRAMES)], "day", "sadu-majlis-day.png")

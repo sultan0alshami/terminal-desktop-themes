@@ -65,12 +65,15 @@ python tools/install.py windows-terminal --undo
 
 The first line saves a copy of your settings before it changes them, and the second puts that copy back.
 
-**The Majlis.** Sadu Tent also has a second background: a Najdi sitting room at night. The hearth (wijar) burns on the right with its coffee pots (dallah), an incense burner smokes on the rug, and a man in thawb and shimagh works on his laptop. The fire, the embers and the smoke move, and the left side stays dark for your text.
+**The Majlis.** Both looks also have a second background, the Majlis: a Najdi sitting room, by night for Sadu Tent and by day for Sadu Day. The hearth (wijar) burns on the right with its coffee pots (dallah), an incense burner smokes on the rug, and a man in thawb and shimagh works on his laptop beside it. The fire, the embers and the smoke move, and the left side stays plain for your text.
 
-![The Majlis background](previews/sadu-majlis.png)
+![The Majlis at night](previews/sadu-majlis.png)
+
+![The Majlis by day](previews/sadu-majlis-day.png)
 
 ```
 python tools/install.py windows-terminal sadu tent --apply --background=majlis
+python tools/install.py windows-terminal sadu day --apply --background=majlis
 ```
 
 For a picture that does not move, use `--background=majlis-still`.
