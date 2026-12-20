@@ -60,14 +60,20 @@ def windows_terminal(slug, variant, apply, background):
         sys.exit(f"pick a variant: {', '.join(spec['variants'])}")
     settings = wt_settings()
     backup = settings.with_name("settings.before-terminal-desktop-themes.json")
-    shutil.copyfile(settings, backup)
-    print("saved your settings to", backup)
+    if not backup.is_file():
+        # Keep the oldest copy, so applying twice never replaces your own settings with an already themed file.
+        shutil.copyfile(settings, backup)
+        print("saved your settings to", backup)
     try:
         data = json.loads(settings.read_text(encoding="utf-8-sig"))
     except json.JSONDecodeError:
         sys.exit("Your settings.json has comments, so it is left untouched. Choose the scheme in Settings instead.")
     defaults = data.setdefault("profiles", {}).setdefault("defaults", {})
     defaults["colorScheme"] = spec["variants"][variant]["label"]
+    # Also write the scheme into the settings themselves, so it works at once without a restart.
+    ours = json.loads((folder / "windows-terminal" / f"{slug}.json").read_text(encoding="utf-8"))["schemes"]
+    names = {scheme["name"] for scheme in ours}
+    data["schemes"] = [scheme for scheme in data.get("schemes", []) if scheme.get("name") not in names] + ours
     picture = folder / "windows-terminal" / f"{slug}-{variant}-background.png"
     if background and picture.is_file():
         kept = fragments / picture.name
@@ -87,6 +93,7 @@ def undo():
     if not backup.is_file():
         sys.exit("nothing to undo")
     shutil.copyfile(backup, settings)
+    backup.unlink()
     print("put back", settings)
 
 
