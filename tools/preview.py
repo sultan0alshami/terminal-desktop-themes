@@ -9,6 +9,9 @@ import sys
 
 from PIL import Image, ImageDraw, ImageFont
 
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+import build  # noqa: E402  (the checks live there)
+
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 NAMES = ["black", "red", "green", "yellow", "blue", "magenta", "cyan", "white"]
 
@@ -62,8 +65,14 @@ def window(variant, size=(1180, 760)):
 def main():
     if len(sys.argv) != 2:
         sys.exit(__doc__)
+    if not build.SLUG.fullmatch(sys.argv[1]):
+        sys.exit("a theme name is lower-case letters, digits and dashes")
     folder = ROOT / "themes" / sys.argv[1]
     theme = json.loads((folder / "theme.json").read_text(encoding="utf-8"))
+    # The same gate as the build: names and colours from a contributed theme.json are checked before they are used.
+    problems = build.check(theme, folder.name)
+    if problems:
+        sys.exit("\n".join(problems))
     variants = list(theme["variants"].values())
     pad, gap = 40, 40
     panes = [window(v) for v in variants]
