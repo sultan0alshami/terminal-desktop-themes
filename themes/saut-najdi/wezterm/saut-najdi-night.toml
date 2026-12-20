@@ -1,0 +1,13 @@
+[colors]
+background = "#080d1c"
+foreground = "#eef1f8"
+cursor_bg = "#5fd8f2"
+cursor_border = "#5fd8f2"
+cursor_fg = "#080d1c"
+selection_bg = "#2b3a73"
+selection_fg = "#eef1f8"
+ansi = ["#16203c", "#ff6b7f", "#5ee0b0", "#f5c26b", "#8b99f5", "#b98ce0", "#5fd8f2", "#c9d0e0"]
+brights = ["#8f99b0", "#ff97a5", "#8eeac9", "#f9d79b", "#adb7f8", "#cfafea", "#8fe4f6", "#ffffff"]
+
+[metadata]
+name = "Saut Najdi"

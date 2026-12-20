@@ -1,0 +1,46 @@
+{
+  "name": "Saut Najdi",
+  "slug": "saut-najdi",
+  "arabic": "صوت نجدي",
+  "description": "A deep night-blue theme with cyan, indigo and violet accents, from the Saut Najdi brand palette.",
+  "author": "Sultan Alshami",
+  "credits": [
+    "Colours from the Saut Najdi website's dark palette, shared by its co-founder."
+  ],
+  "variants": {
+    "night": {
+      "label": "Saut Najdi",
+      "mode": "dark",
+      "about": "Najd at night.",
+      "background": "#080d1c",
+      "foreground": "#eef1f8",
+      "cursor": "#5fd8f2",
+      "selection": "#2b3a73",
+      "accent": "#5fd8f2",
+      "surfaces": {
+        "raised": "#16203c",
+        "hover": "#1f2b50",
+        "muted": "#aeb8cd",
+        "subtle": "#56628a"
+      },
+      "ansi": {
+        "black": "#16203c",
+        "red": "#ff6b7f",
+        "green": "#5ee0b0",
+        "yellow": "#f5c26b",
+        "blue": "#8b99f5",
+        "magenta": "#b98ce0",
+        "cyan": "#5fd8f2",
+        "white": "#c9d0e0",
+        "brightBlack": "#8f99b0",
+        "brightRed": "#ff97a5",
+        "brightGreen": "#8eeac9",
+        "brightYellow": "#f9d79b",
+        "brightBlue": "#adb7f8",
+        "brightMagenta": "#cfafea",
+        "brightCyan": "#8fe4f6",
+        "brightWhite": "#ffffff"
+      }
+    }
+  }
+}

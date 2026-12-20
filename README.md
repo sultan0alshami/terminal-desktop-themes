@@ -14,7 +14,15 @@ The first theme. Al Sadu is the Bedouin weaving of the Gulf: goat-hair black, un
 
 Sadu is based on [sadu-ui](https://github.com/y0u-0/sadu-ui) by y0u-0, a React component library styled after Al Sadu. Its colours and motif grids are used here with the author's permission. Details and every install step are in [themes/sadu](themes/sadu/README.md).
 
+## Saut Najdi صوت نجدي
+
+A deep night-blue theme with cyan, indigo and violet accents, from the Saut Najdi brand palette. Dark only. Details in [themes/saut-najdi](themes/saut-najdi/README.md).
+
+![Saut Najdi in a terminal](themes/saut-najdi/previews/saut-najdi-terminal.png)
+
 ## Install
+
+Use `saut-najdi` in place of `sadu` for the second theme.
 
 | Where | How |
 | --- | --- |

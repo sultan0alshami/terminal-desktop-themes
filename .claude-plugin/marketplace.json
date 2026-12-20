@@ -9,6 +9,10 @@
     {
       "name": "sadu",
       "source": "./themes/sadu/claude-desktop"
+    },
+    {
+      "name": "saut-najdi",
+      "source": "./themes/saut-najdi/claude-desktop"
     }
   ]
 }
