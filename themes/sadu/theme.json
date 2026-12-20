@@ -1,0 +1,81 @@
+{
+  "name": "Sadu",
+  "slug": "sadu",
+  "arabic": "السدو",
+  "description": "Al Sadu, the Bedouin weaving: goat-hair black, undyed wool, madder red, saffron and indigo.",
+  "author": "Sultan Alshami",
+  "credits": [
+    "Colours, motif grids and the weave idea come from sadu-ui by y0u-0 (https://github.com/y0u-0/sadu-ui), used with the author's permission.",
+    "The motifs themselves belong to the Al Sadu weaving tradition of the Gulf, listed by UNESCO as intangible cultural heritage."
+  ],
+  "variants": {
+    "tent": {
+      "label": "Sadu Tent",
+      "mode": "dark",
+      "about": "The goat-hair tent at night.",
+      "background": "#16110d",
+      "foreground": "#f1e7d6",
+      "cursor": "#e39440",
+      "selection": "#4a3a2c",
+      "accent": "#e39440",
+      "surfaces": {
+        "raised": "#30261e",
+        "hover": "#3d3026",
+        "muted": "#b9a98f",
+        "subtle": "#7d6b58"
+      },
+      "ansi": {
+        "black": "#30261e",
+        "red": "#e05a48",
+        "green": "#a3b565",
+        "yellow": "#e39440",
+        "blue": "#7f9bd6",
+        "magenta": "#d08aa8",
+        "cyan": "#74b8ac",
+        "white": "#e6d9bf",
+        "brightBlack": "#9a8a73",
+        "brightRed": "#f08a7a",
+        "brightGreen": "#c2d08c",
+        "brightYellow": "#f2b672",
+        "brightBlue": "#a9bde6",
+        "brightMagenta": "#e3afc4",
+        "brightCyan": "#a0d2c8",
+        "brightWhite": "#fbf7f0"
+      }
+    },
+    "day": {
+      "label": "Sadu Day",
+      "mode": "light",
+      "about": "Wool in daylight.",
+      "background": "#fbf7f0",
+      "foreground": "#2b221c",
+      "cursor": "#a3231b",
+      "selection": "#e6d9bf",
+      "accent": "#a3231b",
+      "surfaces": {
+        "raised": "#ece0cc",
+        "hover": "#e6d9bf",
+        "muted": "#6b5a4a",
+        "subtle": "#8a7864"
+      },
+      "ansi": {
+        "black": "#1f1813",
+        "red": "#a3231b",
+        "green": "#4a6420",
+        "yellow": "#8f500d",
+        "blue": "#2a3c63",
+        "magenta": "#8a2f5c",
+        "cyan": "#1c655f",
+        "white": "#6b5a4a",
+        "brightBlack": "#7d6b58",
+        "brightRed": "#c2402f",
+        "brightGreen": "#587525",
+        "brightYellow": "#a05a0c",
+        "brightBlue": "#3f5687",
+        "brightMagenta": "#a84676",
+        "brightCyan": "#237a72",
+        "brightWhite": "#43372e"
+      }
+    }
+  }
+}

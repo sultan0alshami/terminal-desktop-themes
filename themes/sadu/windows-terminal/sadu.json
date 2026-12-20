@@ -1,0 +1,50 @@
+{
+  "schemes": [
+    {
+      "name": "Sadu Tent",
+      "background": "#16110d",
+      "foreground": "#f1e7d6",
+      "cursorColor": "#e39440",
+      "selectionBackground": "#4a3a2c",
+      "black": "#30261e",
+      "red": "#e05a48",
+      "green": "#a3b565",
+      "yellow": "#e39440",
+      "blue": "#7f9bd6",
+      "purple": "#d08aa8",
+      "cyan": "#74b8ac",
+      "white": "#e6d9bf",
+      "brightBlack": "#9a8a73",
+      "brightRed": "#f08a7a",
+      "brightGreen": "#c2d08c",
+      "brightYellow": "#f2b672",
+      "brightBlue": "#a9bde6",
+      "brightPurple": "#e3afc4",
+      "brightCyan": "#a0d2c8",
+      "brightWhite": "#fbf7f0"
+    },
+    {
+      "name": "Sadu Day",
+      "background": "#fbf7f0",
+      "foreground": "#2b221c",
+      "cursorColor": "#a3231b",
+      "selectionBackground": "#e6d9bf",
+      "black": "#1f1813",
+      "red": "#a3231b",
+      "green": "#4a6420",
+      "yellow": "#8f500d",
+      "blue": "#2a3c63",
+      "purple": "#8a2f5c",
+      "cyan": "#1c655f",
+      "white": "#6b5a4a",
+      "brightBlack": "#7d6b58",
+      "brightRed": "#c2402f",
+      "brightGreen": "#587525",
+      "brightYellow": "#a05a0c",
+      "brightBlue": "#3f5687",
+      "brightPurple": "#a84676",
+      "brightCyan": "#237a72",
+      "brightWhite": "#43372e"
+    }
+  ]
+}

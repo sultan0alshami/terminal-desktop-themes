@@ -1,0 +1,16 @@
+{
+  "name": "sadu",
+  "version": "0.1.0",
+  "description": "Al Sadu, the Bedouin weaving, for Claude: wool by day and the goat-hair tent by night, with a woven band of horse teeth and eye motifs across the top of the window. Follows light and dark mode. Comes with the same colours for the terminal: after installing, run /theme there and pick Sadu Tent or Sadu Day. Nothing moves, so it costs nothing to run.",
+  "author": {
+    "name": "Sultan Alshami",
+    "url": "https://github.com/sultan0alshami"
+  },
+  "homepage": "https://github.com/sultan0alshami/terminal-desktop-themes",
+  "license": "MIT",
+  "keywords": [
+    "theme",
+    "backdrop",
+    "sadu"
+  ]
+}

@@ -1,0 +1,13 @@
+[colors]
+background = "#16110d"
+foreground = "#f1e7d6"
+cursor_bg = "#e39440"
+cursor_border = "#e39440"
+cursor_fg = "#16110d"
+selection_bg = "#4a3a2c"
+selection_fg = "#f1e7d6"
+ansi = ["#30261e", "#e05a48", "#a3b565", "#e39440", "#7f9bd6", "#d08aa8", "#74b8ac", "#e6d9bf"]
+brights = ["#9a8a73", "#f08a7a", "#c2d08c", "#f2b672", "#a9bde6", "#e3afc4", "#a0d2c8", "#fbf7f0"]
+
+[metadata]
+name = "Sadu Tent"

@@ -1,0 +1,45 @@
+{
+  "name": "My Theme",
+  "slug": "my-theme",
+  "description": "One sentence on the idea behind the theme.",
+  "author": "Your name",
+  "credits": [
+    "Where the colours or the idea come from, with a link."
+  ],
+  "variants": {
+    "night": {
+      "label": "My Theme Night",
+      "mode": "dark",
+      "about": "A few words on this variant.",
+      "background": "#16110d",
+      "foreground": "#f1e7d6",
+      "cursor": "#e39440",
+      "selection": "#4a3a2c",
+      "accent": "#e39440",
+      "surfaces": {
+        "raised": "#30261e",
+        "hover": "#3d3026",
+        "muted": "#b9a98f",
+        "subtle": "#7d6b58"
+      },
+      "ansi": {
+        "black": "#30261e",
+        "red": "#e05a48",
+        "green": "#a3b565",
+        "yellow": "#e39440",
+        "blue": "#7f9bd6",
+        "magenta": "#d08aa8",
+        "cyan": "#74b8ac",
+        "white": "#e6d9bf",
+        "brightBlack": "#9a8a73",
+        "brightRed": "#f08a7a",
+        "brightGreen": "#c2d08c",
+        "brightYellow": "#f2b672",
+        "brightBlue": "#a9bde6",
+        "brightMagenta": "#e3afc4",
+        "brightCyan": "#a0d2c8",
+        "brightWhite": "#fbf7f0"
+      }
+    }
+  }
+}

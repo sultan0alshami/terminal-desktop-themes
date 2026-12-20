@@ -1,0 +1,14 @@
+{
+  "name": "terminal-desktop-themes",
+  "owner": {
+    "name": "Sultan Alshami",
+    "url": "https://github.com/sultan0alshami"
+  },
+  "description": "Community themes for the terminal, Claude Code and the Claude desktop app.",
+  "plugins": [
+    {
+      "name": "sadu",
+      "source": "./themes/sadu/claude-desktop"
+    }
+  ]
+}

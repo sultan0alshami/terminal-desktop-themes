@@ -1,0 +1,32 @@
+# Sadu Tent
+[colors.primary]
+background = "#16110d"
+foreground = "#f1e7d6"
+
+[colors.cursor]
+cursor = "#e39440"
+text = "#16110d"
+
+[colors.selection]
+background = "#4a3a2c"
+text = "#f1e7d6"
+
+[colors.normal]
+black = "#30261e"
+red = "#e05a48"
+green = "#a3b565"
+yellow = "#e39440"
+blue = "#7f9bd6"
+magenta = "#d08aa8"
+cyan = "#74b8ac"
+white = "#e6d9bf"
+
+[colors.bright]
+black = "#9a8a73"
+red = "#f08a7a"
+green = "#c2d08c"
+yellow = "#f2b672"
+blue = "#a9bde6"
+magenta = "#e3afc4"
+cyan = "#a0d2c8"
+white = "#fbf7f0"

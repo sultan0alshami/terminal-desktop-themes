@@ -1,0 +1,13 @@
+[colors]
+background = "#fbf7f0"
+foreground = "#2b221c"
+cursor_bg = "#a3231b"
+cursor_border = "#a3231b"
+cursor_fg = "#fbf7f0"
+selection_bg = "#e6d9bf"
+selection_fg = "#2b221c"
+ansi = ["#1f1813", "#a3231b", "#4a6420", "#8f500d", "#2a3c63", "#8a2f5c", "#1c655f", "#6b5a4a"]
+brights = ["#7d6b58", "#c2402f", "#587525", "#a05a0c", "#3f5687", "#a84676", "#237a72", "#43372e"]
+
+[metadata]
+name = "Sadu Day"
