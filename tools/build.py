@@ -91,6 +91,19 @@ def check(theme, folder_name=None):
         ratio = contrast(variant["foreground"], variant["selection"])
         if ratio < TEXT_BAR:
             problems.append(f"{key}: text on the selection colour is {ratio:.1f}:1, needs {TEXT_BAR}")
+        # A variant may name the page colour of its background picture, when that differs from the background.
+        # Text sits on that colour too, so it is held to the same bar there.
+        backdrop = variant.get("backdrop")
+        if backdrop is not None:
+            if not (isinstance(backdrop, str) and HEX.fullmatch(backdrop)):
+                problems.append(f"{key}: backdrop must be six-digit hex, got {backdrop!r}")
+                continue
+            on_backdrop = {name: variant["ansi"][name] for name in ANSI + BRIGHT if name not in quiet}
+            on_backdrop.update(foreground=variant["foreground"], accent=variant["accent"], muted=variant["surfaces"]["muted"])
+            for name, colour in on_backdrop.items():
+                ratio = contrast(colour, backdrop)
+                if ratio < TEXT_BAR:
+                    problems.append(f"{key}: {name} {colour} is {ratio:.1f}:1 on the backdrop, needs {TEXT_BAR}")
     return problems
 
 

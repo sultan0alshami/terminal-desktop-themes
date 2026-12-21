@@ -8,25 +8,25 @@ cursor = "#a3231b"
 text = "#fbf7f0"
 
 [colors.selection]
-background = "#e6d9bf"
+background = "#c5b8a2"
 text = "#2b221c"
 
 [colors.normal]
 black = "#1f1813"
 red = "#a3231b"
 green = "#4a6420"
-yellow = "#8f500d"
+yellow = "#8b4e0d"
 blue = "#2a3c63"
 magenta = "#8a2f5c"
 cyan = "#1c655f"
 white = "#6b5a4a"
 
 [colors.bright]
-black = "#7d6b58"
-red = "#c2402f"
-green = "#587525"
-yellow = "#a05a0c"
+black = "#695a4a"
+red = "#a53628"
+green = "#4c6520"
+yellow = "#8b4e0a"
 blue = "#3f5687"
-magenta = "#a84676"
-cyan = "#237a72"
+magenta = "#963e69"
+cyan = "#1d6660"
 white = "#43372e"

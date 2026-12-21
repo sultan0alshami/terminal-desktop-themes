@@ -10,6 +10,7 @@ Thank you for adding to the collection. A new theme, a new terminal target and a
    - text colours need a contrast of 4.5 to 1 on the background
    - the main text needs 7 to 1
    - in a dark variant, `black` is the one colour allowed to sit close to the background
+   - if a variant has a background picture whose page colour differs from `background`, name that colour as `backdrop`, and text must reach 4.5 to 1 on it too
 4. Add `themes/<slug>/README.md` with one or two sentences on the idea, a preview picture in `previews/`, and your sources.
 5. Commit the generated files together with `theme.json`, so people can install without running anything.
 

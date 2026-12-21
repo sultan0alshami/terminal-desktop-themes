@@ -19,7 +19,8 @@ FRAMES, FRAME_MS = 16, 100       # one loop of the fire
 HEARTH = 172
 MAN_X, MAN_Y = 256, 110      # the seated man, on the right of the hearth, facing the fire
 NIGHT = w.rgb(w.SPEC["variants"]["tent"]["background"])
-BONE = w.rgb(w.SPEC["variants"]["day"]["background"])
+# By day the room fades into the variant's backdrop colour: a shade darker than its plain background, so the left side is easier on the eyes.
+DAY_PAGE = w.rgb(w.SPEC["variants"]["day"].get("backdrop", w.SPEC["variants"]["day"]["background"]))
 # The room's own colours: base, wall, carving, moulding, niche, shelf, fire pit, hearth plaster, plaster edge, hearth step
 ROOM = {
     "night": {"base": (38, 30, 23), "wall": (58, 46, 35), "carve": (31, 24, 19), "line": (96, 78, 58), "niche": (26, 20, 15),
@@ -182,7 +183,7 @@ def render_day(static, t, left=0.22, right=0.85):
     pen = ImageDraw.Draw(fade)
     for x in range(W):
         pen.line([(x, 0), (x, H)], fill=round(255 * (left + (right - left) * (x / W) ** 1.5)))
-    return Image.composite(scene, Image.new("RGB", scene.size, BONE), fade)
+    return Image.composite(scene, Image.new("RGB", scene.size, DAY_PAGE), fade)
 
 
 def render(static, lit, add, fade, t):
