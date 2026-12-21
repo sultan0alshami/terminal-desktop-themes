@@ -214,6 +214,7 @@ if __name__ == "__main__":
     night = room("night")
     lit, add, fade = light()
     save([render(night, lit, add, fade, i / FRAMES) for i in range(FRAMES)], "tent", "sadu-majlis.png")
-    # By day only the hearth corner shows; the rest is the plain page.
+    # By day the left is the plain page, and even at the far right the room keeps only 40% of its colour:
+    # at full colour, dark text could not be read over the rug and the man.
     day = room("day")
-    save([render_day(day, i / FRAMES, 0.0, 1.0) for i in range(FRAMES)], "day", "sadu-majlis-day.png")
+    save([render_day(day, i / FRAMES, 0.0, 0.40) for i in range(FRAMES)], "day", "sadu-majlis-day.png")
