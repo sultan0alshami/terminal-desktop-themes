@@ -8,6 +8,7 @@
 
 Nothing is changed without a copy being saved first, and --undo puts that copy back.
 """
+import hashlib
 import json
 import os
 import pathlib
@@ -86,8 +87,18 @@ def windows_terminal(slug, variant, apply, background):
             sys.exit(f"no background called {background!r} for {slug} {variant}")
         picture = found[0]
     if picture:
-        kept = fragments / picture.name
+        # Windows Terminal keeps a picture in memory by its file name, so a changed picture under the same name
+        # would not show until a restart. The copy's name carries a short fingerprint of its content instead.
+        digest = hashlib.sha256(picture.read_bytes()).hexdigest()[:8]
+        kept = fragments / f"{picture.stem}-{digest}{picture.suffix}"
         shutil.copyfile(picture, kept)
+        earlier = re.compile(re.escape(picture.stem) + r"(-[0-9a-f]{8})?" + re.escape(picture.suffix))
+        for old in fragments.iterdir():
+            if old != kept and earlier.fullmatch(old.name):
+                try:
+                    old.unlink()
+                except OSError:
+                    pass  # still open in a running window; it is only a leftover copy
         defaults.update({"backgroundImage": str(kept), "backgroundImageStretchMode": "uniformToFill",
                          "backgroundImageAlignment": "bottomRight", "backgroundImageOpacity": 1.0})
     else:
