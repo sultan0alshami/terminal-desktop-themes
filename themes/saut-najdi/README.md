@@ -2,6 +2,10 @@
 
 A deep night-blue theme with cyan, indigo and violet accents. The colours come from the dark palette of the Saut Najdi website, shared here by its co-founder. Dark only.
 
+In the Claude desktop app the colours come with a moving scene: a goat-hair tent, a camel and a fire under the cliffs of Tuwaiq, with a sound wave on the horizon.
+
+![Saut Najdi in a mock Claude window](previews/saut-najdi-desktop.png)
+
 ![Saut Najdi in a terminal](previews/saut-najdi-terminal.png)
 
 | Colour | Hex |
@@ -32,7 +36,7 @@ In the terminal, type `/theme` and pick Saut Najdi.
 **Windows Terminal.** `python tools/install.py windows-terminal saut-najdi`, or to make it the default look:
 
 ```
-python tools/install.py windows-terminal saut-najdi night --apply
+python tools/install.py windows-terminal saut-najdi night --apply --background
 python tools/install.py windows-terminal --undo
 ```
 
@@ -40,6 +44,6 @@ python tools/install.py windows-terminal --undo
 
 ## Change it
 
-Colours live in `theme.json`. After a change run `python tools/build.py saut-najdi`.
+Colours live in `theme.json`. After a change run `python tools/build.py saut-najdi`. The scene is `art/scene.py`; after a change run `python tools/scene.py saut-najdi`.
 
-The name Saut Najdi and its logo belong to the company. This theme shares the colours only.
+The name Saut Najdi and its logo belong to the company. This theme shares the colours and a scene drawn for it, not the logo.

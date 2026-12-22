@@ -1,7 +1,7 @@
 {
   "name": "saut-najdi",
-  "version": "0.1.0",
-  "description": "A deep night-blue theme for Claude with cyan, indigo and violet accents. Dark mode only. Comes with the same colours for the terminal: after installing, run /theme there and pick Saut Najdi. Nothing moves, so it costs nothing to run.",
+  "version": "0.2.0",
+  "description": "Najd at night for Claude, in pixel art: a goat-hair tent lit from inside, a camel, a fire with a coffee pot, palms, the cliffs of Tuwaiq under a full moon, and a sound wave standing on the horizon. Deep blue with cyan, indigo and violet accents. Dark only. The fire, the stars and the wave move slowly. Comes with the same colours for the terminal: after installing, run /theme there and pick Saut Najdi.",
   "author": {
     "name": "Sultan Alshami",
     "url": "https://github.com/sultan0alshami"
@@ -11,6 +11,8 @@
   "keywords": [
     "theme",
     "backdrop",
-    "dark"
+    "najd",
+    "desert",
+    "pixel-art"
   ]
 }
