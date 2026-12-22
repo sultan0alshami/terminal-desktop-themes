@@ -14,7 +14,7 @@ Thank you for adding to the collection. A new theme, a new terminal target and a
 4. Add `themes/<slug>/README.md` with one or two sentences on the idea, a preview picture in `previews/`, and your sources.
 5. Commit the generated files together with `theme.json`, so people can install without running anything.
 
-Art is optional. If you add wallpapers or a Claude desktop plugin, keep the script that draws them in `themes/<slug>/art/`, as Sadu does, so others can change and rebuild it.
+Art is optional. If you add wallpapers or a Claude desktop plugin, keep the script that draws them in `themes/<slug>/art/`, as Sadu does, so others can change and rebuild it. `tools/pixelart.py` helps you draw a moving pixel-art scene, and `python tools/scene.py <slug>` writes it out with its pictures.
 
 ## Add a terminal target
 

@@ -1,0 +1,18 @@
+{
+  "name": "majlis",
+  "version": "0.1.0",
+  "description": "A Najdi majlis for Claude: a hearth fire under shelves of coffee pots, Sadu cushions and rug, incense, and a man in thawb and shimagh working on his laptop. Night in dark mode, morning in light mode. The fire, the sparks and the smoke move. Comes with the same colours for the terminal: after installing, run /theme there and pick Majlis Night or Majlis Day.",
+  "author": {
+    "name": "Sultan Alshami",
+    "url": "https://github.com/sultan0alshami"
+  },
+  "homepage": "https://github.com/sultan0alshami/terminal-desktop-themes",
+  "license": "MIT",
+  "keywords": [
+    "theme",
+    "backdrop",
+    "majlis",
+    "sadu",
+    "pixel-art"
+  ]
+}

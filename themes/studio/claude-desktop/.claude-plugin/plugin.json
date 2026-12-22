@@ -1,0 +1,18 @@
+{
+  "name": "studio",
+  "version": "0.1.0",
+  "description": "A desk by the window for Claude, in pixel art: warm wall, oak shelves, a smiling plush cat, a big screen, an orange fan and a plant. Daylight in light mode; in dark mode it is evening, the lamp is on and the city is lit. The fan turns, the plant leans and dust floats in the sun. Comes with the same colours for the terminal: after installing, run /theme there and pick Studio Day or Studio Evening.",
+  "author": {
+    "name": "Sultan Alshami",
+    "url": "https://github.com/sultan0alshami"
+  },
+  "homepage": "https://github.com/sultan0alshami/terminal-desktop-themes",
+  "license": "MIT",
+  "keywords": [
+    "theme",
+    "backdrop",
+    "studio",
+    "desk",
+    "pixel-art"
+  ]
+}

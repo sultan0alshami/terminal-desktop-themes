@@ -1,0 +1,32 @@
+# Studio Evening
+[colors.primary]
+background = "#1d1f22"
+foreground = "#eceae5"
+
+[colors.cursor]
+cursor = "#ec9450"
+text = "#1d1f22"
+
+[colors.selection]
+background = "#4a4238"
+text = "#eceae5"
+
+[colors.normal]
+black = "#2e3338"
+red = "#ee8178"
+green = "#a3c274"
+yellow = "#e3b866"
+blue = "#8fb4cf"
+magenta = "#d79ab5"
+cyan = "#86bdc0"
+white = "#cfccc5"
+
+[colors.bright]
+black = "#94979b"
+red = "#f5a29b"
+green = "#bcd694"
+yellow = "#eecd8d"
+blue = "#afcbdf"
+magenta = "#e5b8cb"
+cyan = "#a8d2d4"
+white = "#f7f5f1"

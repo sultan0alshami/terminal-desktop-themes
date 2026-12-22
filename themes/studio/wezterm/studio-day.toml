@@ -1,0 +1,13 @@
+[colors]
+background = "#f1efea"
+foreground = "#26292c"
+cursor_bg = "#93400f"
+cursor_border = "#93400f"
+cursor_fg = "#f1efea"
+selection_bg = "#cbbfac"
+selection_fg = "#26292c"
+ansi = ["#26292c", "#9a2720", "#3b5722", "#784706", "#2c5270", "#80355a", "#1d585e", "#4c5054"]
+brights = ["#575b5f", "#a8372c", "#45632a", "#80500f", "#375f80", "#8c4267", "#27646a", "#3a3e42"]
+
+[metadata]
+name = "Studio Day"

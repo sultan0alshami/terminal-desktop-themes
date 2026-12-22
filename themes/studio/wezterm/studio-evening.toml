@@ -1,0 +1,13 @@
+[colors]
+background = "#1d1f22"
+foreground = "#eceae5"
+cursor_bg = "#ec9450"
+cursor_border = "#ec9450"
+cursor_fg = "#1d1f22"
+selection_bg = "#4a4238"
+selection_fg = "#eceae5"
+ansi = ["#2e3338", "#ee8178", "#a3c274", "#e3b866", "#8fb4cf", "#d79ab5", "#86bdc0", "#cfccc5"]
+brights = ["#94979b", "#f5a29b", "#bcd694", "#eecd8d", "#afcbdf", "#e5b8cb", "#a8d2d4", "#f7f5f1"]
+
+[metadata]
+name = "Studio Evening"

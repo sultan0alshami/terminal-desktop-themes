@@ -14,15 +14,27 @@ The first theme. Al Sadu is the Bedouin weaving of the Gulf: goat-hair black, un
 
 Sadu is based on [sadu-ui](https://github.com/y0u-0/sadu-ui) by y0u-0, a React component library styled after Al Sadu. Its colours and motif grids are used here with the author's permission. Details and every install step are in [themes/sadu](themes/sadu/README.md).
 
+## Majlis مجلس
+
+The same wool colours in a Najdi sitting room: a hearth fire, coffee pots, and a man in thawb and shimagh on his laptop. Night and day. Details in [themes/majlis](themes/majlis/README.md).
+
+![Majlis in a mock Claude window, night and day](themes/majlis/previews/majlis-desktop.png)
+
+## Studio
+
+A desk by the window in pixel art, in daylight and in the evening with the lamp on. Details in [themes/studio](themes/studio/README.md).
+
+![Studio in a mock Claude window, day and evening](themes/studio/previews/studio-desktop.png)
+
 ## Saut Najdi صوت نجدي
 
-A deep night-blue theme with cyan, indigo and violet accents, from the Saut Najdi brand palette. Dark only. Details in [themes/saut-najdi](themes/saut-najdi/README.md).
+Najd at night: a lit goat-hair tent, a camel and a fire under the cliffs of Tuwaiq, in deep blue with cyan, indigo and violet. Dark only. Details in [themes/saut-najdi](themes/saut-najdi/README.md).
 
-![Saut Najdi in a terminal](themes/saut-najdi/previews/saut-najdi-terminal.png)
+![Saut Najdi in a mock Claude window](themes/saut-najdi/previews/saut-najdi-desktop.png)
 
 ## Install
 
-Use `saut-najdi` in place of `sadu` for the second theme.
+Use `majlis`, `studio` or `saut-najdi` in place of `sadu` for the other themes.
 
 | Where | How |
 | --- | --- |

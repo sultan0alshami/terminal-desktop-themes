@@ -1,0 +1,81 @@
+{
+  "name": "Majlis",
+  "slug": "majlis",
+  "arabic": "مجلس",
+  "description": "A Najdi sitting room by the hearth: fire, coffee pots, Sadu cushions and a man in thawb and shimagh on his laptop.",
+  "author": "Sultan Alshami",
+  "credits": [
+    "Colours and woven motifs from sadu-ui by y0u-0 (https://github.com/y0u-0/sadu-ui), used with the author's permission."
+  ],
+  "variants": {
+    "night": {
+      "label": "Majlis Night",
+      "mode": "dark",
+      "about": "By the hearth.",
+      "background": "#16110d",
+      "foreground": "#f1e7d6",
+      "cursor": "#e39440",
+      "selection": "#4a3a2c",
+      "accent": "#e39440",
+      "surfaces": {
+        "raised": "#30261e",
+        "hover": "#3d3026",
+        "muted": "#b9a98f",
+        "subtle": "#7d6b58"
+      },
+      "ansi": {
+        "black": "#30261e",
+        "red": "#e05a48",
+        "green": "#a3b565",
+        "yellow": "#e39440",
+        "blue": "#7f9bd6",
+        "magenta": "#d08aa8",
+        "cyan": "#74b8ac",
+        "white": "#e6d9bf",
+        "brightBlack": "#9a8a73",
+        "brightRed": "#f08a7a",
+        "brightGreen": "#c2d08c",
+        "brightYellow": "#f2b672",
+        "brightBlue": "#a9bde6",
+        "brightMagenta": "#e3afc4",
+        "brightCyan": "#a0d2c8",
+        "brightWhite": "#fbf7f0"
+      }
+    },
+    "day": {
+      "label": "Majlis Day",
+      "mode": "light",
+      "about": "Morning coffee.",
+      "background": "#fbf7f0",
+      "backdrop": "#e3d4ba",
+      "foreground": "#2b221c",
+      "cursor": "#a3231b",
+      "selection": "#c5b8a2",
+      "accent": "#a3231b",
+      "surfaces": {
+        "raised": "#ece0cc",
+        "hover": "#e6d9bf",
+        "muted": "#6b5a4a",
+        "subtle": "#8a7864"
+      },
+      "ansi": {
+        "black": "#1f1813",
+        "red": "#a3231b",
+        "green": "#4a6420",
+        "yellow": "#8b4e0d",
+        "blue": "#2a3c63",
+        "magenta": "#8a2f5c",
+        "cyan": "#1c655f",
+        "white": "#6b5a4a",
+        "brightBlack": "#695a4a",
+        "brightRed": "#a53628",
+        "brightGreen": "#4c6520",
+        "brightYellow": "#8b4e0a",
+        "brightBlue": "#3f5687",
+        "brightMagenta": "#963e69",
+        "brightCyan": "#1d6660",
+        "brightWhite": "#43372e"
+      }
+    }
+  }
+}

@@ -1,0 +1,80 @@
+{
+  "name": "Studio",
+  "slug": "studio",
+  "description": "A desk by the window: warm wall, oak, slate and a touch of orange, by day and in the evening with the lamp on.",
+  "author": "Sultan Alshami",
+  "credits": [
+    "Colours and mood from the photo of a home desk on the author's own desktop. The scene is drawn from scratch; no part of the photo is included."
+  ],
+  "variants": {
+    "day": {
+      "label": "Studio Day",
+      "mode": "light",
+      "about": "Sun on the wall.",
+      "background": "#f1efea",
+      "backdrop": "#dedcd6",
+      "foreground": "#26292c",
+      "cursor": "#93400f",
+      "selection": "#cbbfac",
+      "accent": "#93400f",
+      "surfaces": {
+        "raised": "#e4e1da",
+        "hover": "#d8d4cb",
+        "muted": "#4c5054",
+        "subtle": "#7c8084"
+      },
+      "ansi": {
+        "black": "#26292c",
+        "red": "#9a2720",
+        "green": "#3b5722",
+        "yellow": "#784706",
+        "blue": "#2c5270",
+        "magenta": "#80355a",
+        "cyan": "#1d585e",
+        "white": "#4c5054",
+        "brightBlack": "#575b5f",
+        "brightRed": "#a8372c",
+        "brightGreen": "#45632a",
+        "brightYellow": "#80500f",
+        "brightBlue": "#375f80",
+        "brightMagenta": "#8c4267",
+        "brightCyan": "#27646a",
+        "brightWhite": "#3a3e42"
+      }
+    },
+    "evening": {
+      "label": "Studio Evening",
+      "mode": "dark",
+      "about": "The lamp is on.",
+      "background": "#1d1f22",
+      "foreground": "#eceae5",
+      "cursor": "#ec9450",
+      "selection": "#4a4238",
+      "accent": "#ec9450",
+      "surfaces": {
+        "raised": "#2a2d31",
+        "hover": "#363a3f",
+        "muted": "#b3b0a9",
+        "subtle": "#6f7378"
+      },
+      "ansi": {
+        "black": "#2e3338",
+        "red": "#ee8178",
+        "green": "#a3c274",
+        "yellow": "#e3b866",
+        "blue": "#8fb4cf",
+        "magenta": "#d79ab5",
+        "cyan": "#86bdc0",
+        "white": "#cfccc5",
+        "brightBlack": "#94979b",
+        "brightRed": "#f5a29b",
+        "brightGreen": "#bcd694",
+        "brightYellow": "#eecd8d",
+        "brightBlue": "#afcbdf",
+        "brightMagenta": "#e5b8cb",
+        "brightCyan": "#a8d2d4",
+        "brightWhite": "#f7f5f1"
+      }
+    }
+  }
+}

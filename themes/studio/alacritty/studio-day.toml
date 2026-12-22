@@ -1,0 +1,32 @@
+# Studio Day
+[colors.primary]
+background = "#f1efea"
+foreground = "#26292c"
+
+[colors.cursor]
+cursor = "#93400f"
+text = "#f1efea"
+
+[colors.selection]
+background = "#cbbfac"
+text = "#26292c"
+
+[colors.normal]
+black = "#26292c"
+red = "#9a2720"
+green = "#3b5722"
+yellow = "#784706"
+blue = "#2c5270"
+magenta = "#80355a"
+cyan = "#1d585e"
+white = "#4c5054"
+
+[colors.bright]
+black = "#575b5f"
+red = "#a8372c"
+green = "#45632a"
+yellow = "#80500f"
+blue = "#375f80"
+magenta = "#8c4267"
+cyan = "#27646a"
+white = "#3a3e42"

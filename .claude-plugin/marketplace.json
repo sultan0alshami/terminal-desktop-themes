@@ -13,6 +13,14 @@
     {
       "name": "saut-najdi",
       "source": "./themes/saut-najdi/claude-desktop"
+    },
+    {
+      "name": "majlis",
+      "source": "./themes/majlis/claude-desktop"
+    },
+    {
+      "name": "studio",
+      "source": "./themes/studio/claude-desktop"
     }
   ]
 }
